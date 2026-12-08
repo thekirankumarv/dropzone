@@ -1,69 +1,120 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CountUp } from "@/components/motion/count-up";
+import { DotGrid } from "@/components/motion/dot-grid";
+import { IconStack } from "@/components/motion/icon-stack";
+import { Magnetic } from "@/components/motion/magnetic";
+import { Scramble } from "@/components/motion/scramble";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { VelocityTicker } from "@/components/motion/velocity-ticker";
+import { Catalog } from "@/components/store/catalog";
+import { SiteFooter } from "@/components/store/site-footer";
+import { SITE } from "@/config";
+import { getProjects } from "@/lib/projects";
+import { TYPES, type TypeId } from "@/projects";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getProjects();
+  const types = (Object.keys(TYPES) as TypeId[]).filter((id) => projects.some((p) => p.type === id));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main>
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+        <DotGrid className="absolute inset-0 size-full" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        <header className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
+          <Link href="/" className="flex items-center gap-3 font-bold">
+            <span className="size-3.5 bg-lime" />
+            {SITE.name.toLowerCase()}
+          </Link>
+          <nav className="flex items-center gap-2 text-sm">
+            <a href="#projects" className="hidden px-3 py-3 text-muted transition-colors hover:text-paper sm:block">
+              Projects
+            </a>
+            <Magnetic>
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="block rounded-full border border-line px-4 py-3 transition-colors hover:border-lime"
+              >
+                GitHub ↗
+              </a>
+            </Magnetic>
+          </nav>
+        </header>
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1280px] flex-1 items-center gap-12 px-5 pt-10 pb-16 sm:px-8 lg:grid-cols-[1fr_440px]">
+          <div>
+            <p className="mb-7 text-sm text-lime">
+              <Scramble text="// index of everything I ship" delay={150} />
+            </p>
+            <SplitHeading
+              text={SITE.tagline}
+              className="max-w-[12ch] font-display text-[clamp(52px,8.4vw,128px)] leading-[0.9] font-extrabold tracking-[-0.045em]"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <p className="mt-8 max-w-md leading-relaxed text-muted">
+              Apps, websites, dev tools and more. Filter by type, then download, install or open it from one place.
+              <span className="cursor-blink text-lime"> ▍</span>
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Magnetic>
+                <a
+                  href="#projects"
+                  data-cursor="Go"
+                  className="block rounded-full bg-lime px-7 py-4 font-bold text-ink"
+                >
+                  Browse all ↓
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={`#projects`}
+                  className="block rounded-full border border-line px-7 py-4 transition-colors hover:border-lime"
+                >
+                  ⌘K search
+                </a>
+              </Magnetic>
+            </div>
+            <dl className="mt-14 flex flex-wrap gap-x-10 gap-y-6">
+              {types.map((id) => (
+                <div key={id}>
+                  <dt className="flex items-center gap-2 text-xs text-muted">
+                    <span className="size-1.5 rounded-full" style={{ background: TYPES[id].color }} />
+                    {TYPES[id].plural}
+                  </dt>
+                  <dd className="font-display text-4xl font-extrabold">
+                    <CountUp to={projects.filter((p) => p.type === id).length} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="hidden justify-self-center lg:block">
+            <IconStack projects={projects.filter((p) => p.icon)} />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <div className="overflow-hidden">
+        <div className="relative -mx-[5%] w-[110%] py-14">
+          <VelocityTicker
+            items={projects.map((p) => p.name.toUpperCase())}
+            className="relative z-10 -rotate-2 bg-lime py-4 font-display text-3xl font-extrabold text-ink sm:text-5xl"
+          />
+          <VelocityTicker
+            items={Object.values(TYPES).map((t) => t.plural)}
+            baseVelocity={-2}
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 rotate-2 border-y border-line bg-panel py-3 text-sm tracking-[0.2em] text-muted uppercase"
+          />
+        </div>
+      </div>
+
+      <Catalog projects={projects} />
+      <SiteFooter />
+    </main>
   );
 }

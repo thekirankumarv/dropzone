@@ -1,0 +1,133 @@
+export type TypeId = "android" | "web" | "site" | "devtool" | "widget" | "vscode" | "chrome";
+
+export const TYPES: Record<TypeId, { label: string; plural: string; code: string; color: string }> = {
+  android: { label: "Android app", plural: "Android apps", code: "APK", color: "#3DDC84" },
+  web: { label: "Web app", plural: "Web apps", code: "WEB", color: "#7B9BFF" },
+  site: { label: "Website", plural: "Websites", code: "WWW", color: "#FF8A4C" },
+  devtool: { label: "Dev tool", plural: "Dev tools", code: "CLI", color: "#FFD23F" },
+  widget: { label: "Widget", plural: "Widgets", code: "WGT", color: "#B48CFF" },
+  vscode: { label: "VS Code extension", plural: "VS Code", code: "VSX", color: "#3BB4F2" },
+  chrome: { label: "Chrome extension", plural: "Chrome", code: "CRX", color: "#FF6B9A" },
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  type: TypeId;
+  tagline: string;
+  description: string;
+  icon?: string;
+  shots: string[];
+  shotKind: "phone" | "wide";
+  links: {
+    // GitHub repo whose latest release holds the .apk; version + url are the fallback if the API is unreachable.
+    apk?: { repo: string; version: string; url: string };
+    site?: string;
+    github?: string;
+    npm?: string;
+    install?: string;
+  };
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "unscroll",
+    name: "Unscroll",
+    type: "android",
+    tagline: "Count every reel you swipe. Set a daily number. Get your evenings back.",
+    description:
+      "A quiet Android app that counts real swipes in Reels, Shorts, Spotlight and TikTok, closes the feed when you hit your daily limit, and puts a gentle pause between you and the endless scroll. No account, no ads, no server.",
+    icon: "/p/unscroll/icon.png",
+    shots: ["01-home.png", "14-live-counter.png", "02-trends.png", "22-widget.png"].map((s) => `/p/unscroll/${s}`),
+    shotKind: "phone",
+    links: {
+      apk: {
+        repo: "thekirankumarv/Unscroll-releases",
+        version: "v1.0.0",
+        url: "https://github.com/thekirankumarv/Unscroll-releases/releases/download/v1.0.0/Unscroll-v1.0.0.apk",
+      },
+      site: "https://tryunscroll.vercel.app",
+    },
+  },
+  {
+    slug: "smartwallet",
+    name: "SmartWallet",
+    type: "android",
+    tagline: "Track every rupee in seconds. Tap, speak, scan a bill, or let your bank SMS do it.",
+    description:
+      "An offline-first money manager for Android. Expenses, budgets, accounts, credit cards and loans, all stored on your phone. No sign-up, no ads, no server.",
+    icon: "/p/smartwallet/icon.png",
+    shots: ["01-home.webp", "05-ask.webp", "09-scan-bill.webp", "02-transactions.webp"].map(
+      (s) => `/p/smartwallet/${s}`,
+    ),
+    shotKind: "phone",
+    links: {
+      apk: {
+        repo: "thekirankumarv/SmartWallet-releases",
+        version: "v1.4.0",
+        url: "https://github.com/thekirankumarv/SmartWallet-releases/releases/download/v1.4.0/SmartWallet-v1.4.0.apk",
+      },
+      site: "https://smartwalletapp.vercel.app",
+    },
+  },
+  {
+    slug: "vaultly",
+    name: "Vaultly",
+    type: "android",
+    tagline: "Your cards and documents, for you and your family, on your phone, encrypted.",
+    description:
+      "A free Android wallet for payment cards, ID cards and documents. Everything is read and encrypted on your phone, and shared with family only when you choose.",
+    icon: "/p/vaultly/icon.png",
+    shots: ["01-welcome.png", "06-home-empty.png", "07-wallet-empty.png", "09-family-empty.png"].map(
+      (s) => `/p/vaultly/${s}`,
+    ),
+    shotKind: "phone",
+    links: {
+      apk: {
+        repo: "thekirankumarv/Vaultly-releases",
+        version: "v1.2.4",
+        url: "https://github.com/thekirankumarv/Vaultly-releases/releases/download/v1.2.4/Vaultly-v1.2.4.apk",
+      },
+      site: "https://getvaultly.vercel.app",
+    },
+  },
+  {
+    slug: "lifeshelf",
+    name: "LifeShelf",
+    type: "web",
+    tagline: "Keep track of what you own and when it runs out.",
+    description:
+      "Warranties, medicines, groceries and personal care in one place. LifeShelf tells you before anything expires and keeps your data in your own browser and Google Drive.",
+    icon: "/p/lifeshelf/icon.png",
+    shots: ["03-medicines.png", "06-medicine-detail.png"].map((s) => `/p/lifeshelf/${s}`),
+    shotKind: "wide",
+    links: { site: "https://lifeshelf-app.vercel.app" },
+  },
+  {
+    slug: "quotely",
+    name: "Quotely",
+    type: "web",
+    tagline: "Quotations and GST invoices that look as good as your work.",
+    description:
+      "Set up your letterhead once, pick items from your own catalogue, and send a print-ready PDF or a link your client can accept from their phone.",
+    icon: "/p/quotely/icon.svg",
+    shots: ["hero.png", "editor.png", "documents.png"].map((s) => `/p/quotely/${s}`),
+    shotKind: "wide",
+    links: { site: "https://getquotely.vercel.app", github: "https://github.com/thekirankumarv/quotely" },
+  },
+  {
+    slug: "runcraft",
+    name: "Runcraft",
+    type: "devtool",
+    tagline: "A visual control center for your local dev servers.",
+    description:
+      "Start, stop and watch every service in your project from one canvas in your browser. No more juggling terminal tabs.",
+    shots: ["canvas.png", "overview.png", "logs.png"].map((s) => `/p/runcraft/${s}`),
+    shotKind: "wide",
+    links: {
+      install: "npx runcraft",
+      npm: "https://www.npmjs.com/package/runcraft",
+      github: "https://github.com/thekirankumarv/runcraft",
+    },
+  },
+];
