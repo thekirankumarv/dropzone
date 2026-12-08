@@ -82,7 +82,15 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                 style={{ boxShadow: `inset 0 0 0 1px ${t.color}66, 0 20px 50px -12px ${t.color}88` }}
               />
               {project.icon ? (
-                <Image src={project.icon} alt="" width={96} height={96} className="size-full object-cover" />
+                <Image
+                  src={project.icon}
+                  alt=""
+                  width={96}
+                  height={96}
+                  unoptimized
+                  loading="eager"
+                  className="size-full object-cover"
+                />
               ) : (
                 <span className="font-display text-2xl font-extrabold" style={{ color: t.color }}>
                   {t.code}

@@ -76,7 +76,15 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               style={{ boxShadow: `0 30px 80px -20px ${t.color}88` }}
             >
               {p.icon ? (
-                <Image src={p.icon} alt="" width={144} height={144} priority className="size-full object-cover" />
+                <Image
+                  src={p.icon}
+                  alt=""
+                  width={144}
+                  height={144}
+                  unoptimized
+                  priority
+                  className="size-full object-cover"
+                />
               ) : (
                 <span className="font-display text-4xl font-extrabold" style={{ color: t.color }}>
                   {t.code}

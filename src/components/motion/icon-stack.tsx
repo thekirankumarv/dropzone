@@ -65,6 +65,8 @@ export function IconStack({ projects }: { projects: Project[] }) {
                       alt=""
                       width={120}
                       height={120}
+                      unoptimized
+                      loading="eager"
                       draggable={false}
                       className="size-full object-cover"
                     />
