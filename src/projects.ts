@@ -31,6 +31,26 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "aurum",
+    name: "Aurum",
+    type: "android",
+    tagline: "Live gold, silver and platinum rates in India, with alerts and a home-screen widget.",
+    description:
+      "Track 24K, 22K and 18K gold, silver and platinum as prices move. Charts for every range, price alerts that fire even when the app is closed, and a widget that keeps today's rate on your home screen.",
+    icon: "/p/aurum/icon.png",
+    shots: ["markets.webp", "detail.webp", "new-alert.webp", "alerts.webp"].map((s) => `/p/aurum/${s}`),
+    shotKind: "phone",
+    links: {
+      apk: {
+        repo: "thekirankumarv/aurum",
+        version: "v1.0.0",
+        url: "https://github.com/thekirankumarv/aurum/releases/download/v1.0.0/Aurum-v1.0.0.apk",
+      },
+      site: "https://aurumrates.vercel.app",
+      github: "https://github.com/thekirankumarv/aurum",
+    },
+  },
+  {
     slug: "unscroll",
     name: "Unscroll",
     type: "android",
