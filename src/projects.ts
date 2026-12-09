@@ -41,7 +41,9 @@ export const PROJECTS: Project[] = [
     description:
       "Set a daily goal and Sippy nudges you through the day. A small 3D character appears on your screen when it's time to sip, and a glassy dashboard tracks every glass. Runs quietly in the background. No account, no server.",
     icon: "/p/sippy/icon.png",
-    shots: ["hero.webp", "how.webp"].map((s) => `/p/sippy/${s}`),
+    shots: ["today.webp", "reminder.webp", "characters.webp", "insights.webp", "settings.webp", "light.webp"].map(
+      (s) => `/p/sippy/${s}`,
+    ),
     shotKind: "wide",
     links: {
       desktop: {
