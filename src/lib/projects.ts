@@ -1,26 +1,46 @@
 import { cacheLife } from "next/cache";
 import { PROJECTS, type Project } from "@/projects";
 
-async function latestApk(apk: NonNullable<Project["links"]["apk"]>) {
+type Release = { tag_name: string; assets: { name: string; browser_download_url: string }[] };
+
+async function latestRelease(repo: string): Promise<Release | null> {
   try {
-    const res = await fetch(`https://api.github.com/repos/${apk.repo}/releases/latest`, {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (!res.ok) return apk;
-    const rel: { tag_name: string; assets: { name: string; browser_download_url: string }[] } = await res.json();
-    const asset = rel.assets.find((a) => a.name.endsWith(".apk"));
-    return asset ? { ...apk, version: rel.tag_name, url: asset.browser_download_url } : apk;
+    return res.ok ? await res.json() : null;
   } catch {
-    return apk;
+    return null;
   }
+}
+
+const asset = (rel: Release, suffix: string) => rel.assets.find((a) => a.name.endsWith(suffix))?.browser_download_url;
+
+async function latestApk(apk: NonNullable<Project["links"]["apk"]>) {
+  const rel = await latestRelease(apk.repo);
+  const url = rel && asset(rel, ".apk");
+  return url ? { ...apk, version: rel.tag_name, url } : apk;
+}
+
+async function latestDesktop(desktop: NonNullable<Project["links"]["desktop"]>) {
+  const rel = await latestRelease(desktop.repo);
+  if (!rel) return desktop;
+  const mac = asset(rel, ".dmg");
+  const windows = asset(rel, "-setup.exe");
+  return mac && windows ? { ...desktop, version: rel.tag_name, mac, windows } : desktop;
+}
+
+async function refresh(p: Project): Promise<Project> {
+  const { apk, desktop } = p.links;
+  if (apk) return { ...p, links: { ...p.links, apk: await latestApk(apk) } };
+  if (desktop) return { ...p, links: { ...p.links, desktop: await latestDesktop(desktop) } };
+  return p;
 }
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
   cacheLife("hours");
-  return Promise.all(
-    PROJECTS.map(async (p) => (p.links.apk ? { ...p, links: { ...p.links, apk: await latestApk(p.links.apk) } } : p)),
-  );
+  return Promise.all(PROJECTS.map(refresh));
 }
 
 export async function getProject(slug: string) {

@@ -38,12 +38,12 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   if (!found) notFound();
   const { project: p, next } = found;
   const t = TYPES[p.type];
-  const { apk, install, site, github, npm } = p.links;
+  const { apk, desktop, install, site, github, npm } = p.links;
   const extra = [
-    site && apk ? ["Website", site] : null,
+    site && (apk || desktop) ? ["Website", site] : null,
     github ? ["GitHub", github] : null,
     npm ? ["npm", npm] : null,
-    apk ? ["All releases", `https://github.com/${apk.repo}/releases`] : null,
+    apk || desktop ? ["All releases", `https://github.com/${(apk ?? desktop)!.repo}/releases`] : null,
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -104,7 +104,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
         <Reveal delay={0.4} className="relative">
           <div className="rounded-2xl border border-line bg-panel p-6">
             <p className="mb-5 text-xs tracking-[0.2em] text-muted uppercase">
-              {apk ? "Install" : install ? "Run it" : "Open"}
+              {apk || desktop ? "Install" : install ? "Run it" : "Open"}
             </p>
             {apk && (
               <>
@@ -130,8 +130,43 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 </ol>
               </>
             )}
+            {desktop && (
+              <>
+                <div className="space-y-3">
+                  {(
+                    [
+                      ["Download for Mac", desktop.mac],
+                      ["Download for Windows", desktop.windows],
+                    ] as const
+                  ).map(([label, href]) => (
+                    <Magnetic key={label} className="block" strength={0.15}>
+                      <a
+                        href={href}
+                        data-cursor="Get"
+                        className="flex min-h-14 items-center justify-between rounded-xl bg-lime px-5 font-bold text-ink"
+                      >
+                        {label} <span className="font-normal">{desktop.version} ↓</span>
+                      </a>
+                    </Magnetic>
+                  ))}
+                </div>
+                <ol className="mt-5 space-y-2 text-sm text-muted">
+                  <li>
+                    <span className="text-lime">01</span> Mac: open the .dmg and drag the app to Applications.
+                  </li>
+                  <li>
+                    <span className="text-lime">02</span> Not notarized yet, so open it once, then System Settings,
+                    Privacy &amp; Security, Open Anyway.
+                  </li>
+                  <li>
+                    <span className="text-lime">03</span> Windows: run the setup .exe. If SmartScreen shows, click More
+                    info, Run anyway.
+                  </li>
+                </ol>
+              </>
+            )}
             {install && <CopyButton text={install} className="w-full" />}
-            {site && !apk && (
+            {site && !apk && !desktop && (
               <Magnetic className="block" strength={0.15}>
                 <a
                   href={site}

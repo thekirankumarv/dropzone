@@ -1,7 +1,8 @@
-export type TypeId = "android" | "web" | "site" | "devtool" | "widget" | "vscode" | "chrome";
+export type TypeId = "android" | "desktop" | "web" | "site" | "devtool" | "widget" | "vscode" | "chrome";
 
 export const TYPES: Record<TypeId, { label: string; plural: string; code: string; color: string }> = {
   android: { label: "Android app", plural: "Android apps", code: "APK", color: "#3DDC84" },
+  desktop: { label: "Desktop app", plural: "Desktop apps", code: "APP", color: "#4CD6FF" },
   web: { label: "Web app", plural: "Web apps", code: "WEB", color: "#7B9BFF" },
   site: { label: "Website", plural: "Websites", code: "WWW", color: "#FF8A4C" },
   devtool: { label: "Dev tool", plural: "Dev tools", code: "CLI", color: "#FFD23F" },
@@ -22,6 +23,8 @@ export type Project = {
   links: {
     // GitHub repo whose latest release holds the .apk; version + url are the fallback if the API is unreachable.
     apk?: { repo: string; version: string; url: string };
+    // GitHub repo whose latest release holds the .dmg and -setup.exe; the rest is the fallback.
+    desktop?: { repo: string; version: string; mac: string; windows: string };
     site?: string;
     github?: string;
     npm?: string;
@@ -30,6 +33,27 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "sippy",
+    name: "Sippy",
+    type: "desktop",
+    tagline: "A water reminder for Mac and Windows, with a 3D character who pops up to make you drink.",
+    description:
+      "Set a daily goal and Sippy nudges you through the day. A small 3D character appears on your screen when it's time to sip, and a glassy dashboard tracks every glass. Runs quietly in the background. No account, no server.",
+    icon: "/p/sippy/icon.png",
+    shots: ["hero.webp", "how.webp"].map((s) => `/p/sippy/${s}`),
+    shotKind: "wide",
+    links: {
+      desktop: {
+        repo: "thekirankumarv/sippy-releases",
+        version: "v0.1.0",
+        mac: "https://github.com/thekirankumarv/sippy-releases/releases/download/v0.1.0/Sippy_0.1.0_mac.dmg",
+        windows:
+          "https://github.com/thekirankumarv/sippy-releases/releases/download/v0.1.0/Sippy_0.1.0_windows_x64-setup.exe",
+      },
+      site: "https://getsippy.vercel.app",
+    },
+  },
   {
     slug: "aurum",
     name: "Aurum",
