@@ -110,8 +110,8 @@ export const PROJECTS: Project[] = [
     links: {
       apk: {
         repo: "thekirankumarv/SmartWallet-releases",
-        version: "v1.4.0",
-        url: "https://github.com/thekirankumarv/SmartWallet-releases/releases/download/v1.4.0/SmartWallet-v1.4.0.apk",
+        version: "v1.5.0",
+        url: "https://github.com/thekirankumarv/SmartWallet-releases/releases/download/v1.5.0/SmartWallet-v1.5.0.apk",
       },
       site: "https://smartwalletapp.vercel.app",
     },
