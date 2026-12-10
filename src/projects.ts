@@ -89,8 +89,8 @@ export const PROJECTS: Project[] = [
     links: {
       apk: {
         repo: "thekirankumarv/Unscroll-releases",
-        version: "v1.0.0",
-        url: "https://github.com/thekirankumarv/Unscroll-releases/releases/download/v1.0.0/Unscroll-v1.0.0.apk",
+        version: "v1.0.2",
+        url: "https://github.com/thekirankumarv/Unscroll-releases/releases/download/v1.0.2/Unscroll-v1.0.2.apk",
       },
       site: "https://tryunscroll.vercel.app",
     },
