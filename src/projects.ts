@@ -152,8 +152,8 @@ export const PROJECTS: Project[] = [
     links: {
       zip: {
         repo: "thekirankumarv/AnchorTab",
-        version: "v0.1.0",
-        url: "https://github.com/thekirankumarv/AnchorTab/releases/download/v0.1.0/anchortab-0.1.0.zip",
+        version: "v0.2.0",
+        url: "https://github.com/thekirankumarv/AnchorTab/releases/download/v0.2.0/anchortab-0.2.0.zip",
       },
       github: "https://github.com/thekirankumarv/AnchorTab",
     },
