@@ -13,8 +13,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4 text-sm text-muted">
           <div className="flex gap-2">
             {[
-              ["GitHub", SITE.github],
               ["Portfolio", SITE.portfolio],
+              ["Buy me a coffee", SITE.coffee],
             ].map(([label, href]) => (
               <Magnetic key={label}>
                 <a

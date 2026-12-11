@@ -34,16 +34,6 @@ export default async function Home() {
             <a href="#projects" className="hidden px-3 py-3 text-muted transition-colors hover:text-paper sm:block">
               Projects
             </a>
-            <Magnetic>
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="block rounded-full border border-line px-4 py-3 transition-colors hover:border-lime"
-              >
-                GitHub ↗
-              </a>
-            </Magnetic>
           </nav>
         </header>
 
