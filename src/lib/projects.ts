@@ -16,10 +16,10 @@ async function latestRelease(repo: string): Promise<Release | null> {
 
 const asset = (rel: Release, suffix: string) => rel.assets.find((a) => a.name.endsWith(suffix))?.browser_download_url;
 
-async function latestApk(apk: NonNullable<Project["links"]["apk"]>) {
-  const rel = await latestRelease(apk.repo);
-  const url = rel && asset(rel, ".apk");
-  return url ? { ...apk, version: rel.tag_name, url } : apk;
+async function latestFile(file: NonNullable<Project["links"]["apk"]>, suffix: string) {
+  const rel = await latestRelease(file.repo);
+  const url = rel && asset(rel, suffix);
+  return url ? { ...file, version: rel.tag_name, url } : file;
 }
 
 async function latestDesktop(desktop: NonNullable<Project["links"]["desktop"]>) {
@@ -31,8 +31,9 @@ async function latestDesktop(desktop: NonNullable<Project["links"]["desktop"]>) 
 }
 
 async function refresh(p: Project): Promise<Project> {
-  const { apk, desktop } = p.links;
-  if (apk) return { ...p, links: { ...p.links, apk: await latestApk(apk) } };
+  const { apk, desktop, zip } = p.links;
+  if (apk) return { ...p, links: { ...p.links, apk: await latestFile(apk, ".apk") } };
+  if (zip) return { ...p, links: { ...p.links, zip: await latestFile(zip, ".zip") } };
   if (desktop) return { ...p, links: { ...p.links, desktop: await latestDesktop(desktop) } };
   return p;
 }

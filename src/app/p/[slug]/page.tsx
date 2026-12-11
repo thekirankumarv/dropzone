@@ -38,12 +38,12 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   if (!found) notFound();
   const { project: p, next } = found;
   const t = TYPES[p.type];
-  const { apk, desktop, install, site, github, npm } = p.links;
+  const { apk, desktop, zip, install, site, github, npm } = p.links;
   const extra = [
     site && (apk || desktop) ? ["Website", site] : null,
     github ? ["GitHub", github] : null,
     npm ? ["npm", npm] : null,
-    apk || desktop ? ["All releases", `https://github.com/${(apk ?? desktop)!.repo}/releases`] : null,
+    apk || desktop || zip ? ["All releases", `https://github.com/${(apk ?? desktop ?? zip)!.repo}/releases`] : null,
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -104,7 +104,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
         <Reveal delay={0.4} className="relative">
           <div className="rounded-2xl border border-line bg-panel p-6">
             <p className="mb-5 text-xs tracking-[0.2em] text-muted uppercase">
-              {apk || desktop ? "Install" : install ? "Run it" : "Open"}
+              {apk || desktop || zip ? "Install" : install ? "Run it" : "Open"}
             </p>
             {apk && (
               <>
@@ -126,6 +126,30 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                   </li>
                   <li>
                     <span className="text-lime">03</span> Tap Install. Updates ship as new releases.
+                  </li>
+                </ol>
+              </>
+            )}
+            {zip && (
+              <>
+                <Magnetic className="block" strength={0.15}>
+                  <a
+                    href={zip.url}
+                    data-cursor="Get"
+                    className="flex min-h-14 items-center justify-between rounded-xl bg-lime px-5 font-bold text-ink"
+                  >
+                    Download zip <span className="font-normal">{zip.version} ↓</span>
+                  </a>
+                </Magnetic>
+                <ol className="mt-5 space-y-2 text-sm text-muted">
+                  <li>
+                    <span className="text-lime">01</span> Download the zip and unzip it.
+                  </li>
+                  <li>
+                    <span className="text-lime">02</span> Open chrome://extensions and turn on Developer mode.
+                  </li>
+                  <li>
+                    <span className="text-lime">03</span> Click Load unpacked, pick the folder, then open a new tab.
                   </li>
                 </ol>
               </>
@@ -166,7 +190,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               </>
             )}
             {install && <CopyButton text={install} className="w-full" />}
-            {site && !apk && !desktop && (
+            {site && !apk && !desktop && !zip && (
               <Magnetic className="block" strength={0.15}>
                 <a
                   href={site}

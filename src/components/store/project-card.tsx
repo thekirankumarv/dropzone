@@ -108,8 +108,10 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                 />
                 {t.label}
               </span>
-              {(project.links.apk ?? project.links.desktop) && (
-                <span className="text-muted">{(project.links.apk ?? project.links.desktop)!.version}</span>
+              {(project.links.apk ?? project.links.desktop ?? project.links.zip) && (
+                <span className="text-muted">
+                  {(project.links.apk ?? project.links.desktop ?? project.links.zip)!.version}
+                </span>
               )}
             </div>
             <div>
@@ -132,6 +134,14 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                   className="flex min-h-11 items-center justify-between rounded-lg bg-paper px-4 text-sm font-bold text-ink transition-colors hover:bg-lime"
                 >
                   Download APK <span aria-hidden>↓</span>
+                </a>
+              ) : project.links.zip ? (
+                <a
+                  href={project.links.zip.url}
+                  data-cursor="Get"
+                  className="flex min-h-11 items-center justify-between rounded-lg bg-paper px-4 text-sm font-bold text-ink transition-colors hover:bg-lime"
+                >
+                  Download zip <span aria-hidden>↓</span>
                 </a>
               ) : project.links.desktop ? (
                 <div className="grid grid-cols-2 gap-2">

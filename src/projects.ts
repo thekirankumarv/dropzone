@@ -25,6 +25,8 @@ export type Project = {
     apk?: { repo: string; version: string; url: string };
     // GitHub repo whose latest release holds the .dmg and -setup.exe; the rest is the fallback.
     desktop?: { repo: string; version: string; mac: string; windows: string };
+    // GitHub repo whose latest release holds the extension .zip; the rest is the fallback.
+    zip?: { repo: string; version: string; url: string };
     site?: string;
     github?: string;
     npm?: string;
@@ -135,6 +137,25 @@ export const PROJECTS: Project[] = [
         url: "https://github.com/thekirankumarv/Vaultly-releases/releases/download/v1.2.4/Vaultly-v1.2.4.apk",
       },
       site: "https://getvaultly.vercel.app",
+    },
+  },
+  {
+    slug: "anchortab",
+    name: "AnchorTab",
+    type: "chrome",
+    tagline: "A calm new tab for Chrome, built around one thing you want to get done today.",
+    description:
+      "A big clock inside a landscape that follows the real time of day, from dawn light to stars at night. Work and Chill modes with their own docks, search shortcuts, and liquid glass widgets for to-dos, notes, weather, Linear and a focus timer. No account, no tracking.",
+    icon: "/p/anchortab/icon.png",
+    shots: ["work-mode.webp", "chill-mode.webp", "settings.webp"].map((s) => `/p/anchortab/${s}`),
+    shotKind: "wide",
+    links: {
+      zip: {
+        repo: "thekirankumarv/AnchorTab",
+        version: "v0.1.0",
+        url: "https://github.com/thekirankumarv/AnchorTab/releases/download/v0.1.0/anchortab-0.1.0.zip",
+      },
+      github: "https://github.com/thekirankumarv/AnchorTab",
     },
   },
   {
