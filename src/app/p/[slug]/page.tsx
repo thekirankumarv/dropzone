@@ -38,11 +38,12 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   if (!found) notFound();
   const { project: p, next } = found;
   const t = TYPES[p.type];
-  const { apk, desktop, zip, install, site, github, npm } = p.links;
+  const { apk, desktop, zip, install, site, github, npm, pypi } = p.links;
   const extra = [
     site && (apk || desktop) ? ["Website", site] : null,
     github ? ["GitHub", github] : null,
     npm ? ["npm", npm] : null,
+    pypi ? ["PyPI", pypi] : null,
     apk || desktop || zip ? ["All releases", `https://github.com/${(apk ?? desktop ?? zip)!.repo}/releases`] : null,
   ].filter(Boolean) as [string, string][];
 
@@ -189,7 +190,13 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 </ol>
               </>
             )}
-            {install && <CopyButton text={install} className="w-full" />}
+            {install && (
+              <div className="space-y-2">
+                {install.map((cmd) => (
+                  <CopyButton key={cmd} text={cmd} className="w-full" />
+                ))}
+              </div>
+            )}
             {site && !apk && !desktop && !zip && (
               <Magnetic className="block" strength={0.15}>
                 <a

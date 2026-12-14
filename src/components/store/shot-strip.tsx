@@ -29,15 +29,28 @@ export function ShotStrip({ shots, kind, name }: { shots: string[]; kind: "phone
               phone ? "w-[230px] rounded-[34px] p-2 sm:w-[260px]" : "w-[min(82vw,760px)] rounded-2xl p-1.5"
             }`}
           >
-            <Image
-              src={src}
-              alt={`${name} screenshot ${i + 1}`}
-              width={phone ? 540 : 1440}
-              height={phone ? 1170 : 900}
-              draggable={false}
-              sizes={phone ? "260px" : "760px"}
-              className={`h-auto w-full select-none ${phone ? "rounded-[26px]" : "rounded-xl"}`}
-            />
+            {src.endsWith(".mp4") ? (
+              <video
+                src={src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={`${name} demo`}
+                className={`h-auto w-full select-none ${phone ? "rounded-[26px]" : "rounded-xl"}`}
+              />
+            ) : (
+              <Image
+                src={src}
+                alt={`${name} screenshot ${i + 1}`}
+                width={phone ? 540 : 1440}
+                height={phone ? 1170 : 900}
+                draggable={false}
+                sizes={phone ? "260px" : "760px"}
+                className={`h-auto w-full select-none ${phone ? "rounded-[26px]" : "rounded-xl"}`}
+              />
+            )}
           </motion.figure>
         ))}
       </motion.div>

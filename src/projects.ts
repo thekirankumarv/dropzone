@@ -30,11 +30,29 @@ export type Project = {
     site?: string;
     github?: string;
     npm?: string;
-    install?: string;
+    pypi?: string;
+    install?: string[];
   };
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "blurlock",
+    name: "BlurLock",
+    type: "desktop",
+    tagline: "Hide anything in a photo or video, for good. Click it, and AI blurs it in every frame.",
+    description:
+      "Click a face, a number plate or a document and BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone. Blur, pixelate or solid, with metadata stripped on export. Runs fully on your computer: no account, no API key, nothing uploaded.",
+    icon: "/p/blurlock/icon.svg",
+    shots: ["walkthrough.mp4", "photo.webp", "video.webp", "effects.webp", "home.webp"].map((s) => `/p/blurlock/${s}`),
+    shotKind: "wide",
+    links: {
+      install: ["npx blurlock", "uvx --torch-backend auto blurlock"],
+      npm: "https://www.npmjs.com/package/blurlock",
+      pypi: "https://pypi.org/project/blurlock/",
+      github: "https://github.com/thekirankumarv/blurlock",
+    },
+  },
   {
     slug: "sippy",
     name: "Sippy",
@@ -206,7 +224,7 @@ export const PROJECTS: Project[] = [
     shots: ["canvas.png", "overview.png", "logs.png"].map((s) => `/p/runcraft/${s}`),
     shotKind: "wide",
     links: {
-      install: "npx runcraft",
+      install: ["npx runcraft"],
       npm: "https://www.npmjs.com/package/runcraft",
       github: "https://github.com/thekirankumarv/runcraft",
     },

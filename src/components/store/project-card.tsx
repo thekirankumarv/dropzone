@@ -162,7 +162,7 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                   ))}
                 </div>
               ) : project.links.install ? (
-                <CopyButton text={project.links.install} className="w-full" />
+                <CopyButton text={project.links.install[0]} className="w-full" />
               ) : project.links.site ? (
                 <a
                   href={project.links.site}
