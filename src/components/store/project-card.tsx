@@ -108,9 +108,9 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                 />
                 {t.label}
               </span>
-              {(project.links.apk ?? project.links.desktop ?? project.links.zip) && (
+              {(project.links.apk ?? project.links.desktop ?? project.links.zip ?? project.links.version) && (
                 <span className="text-muted">
-                  {(project.links.apk ?? project.links.desktop ?? project.links.zip)!.version}
+                  {(project.links.apk ?? project.links.desktop ?? project.links.zip ?? project.links.version)!.version}
                 </span>
               )}
             </div>

@@ -30,11 +30,24 @@ async function latestDesktop(desktop: NonNullable<Project["links"]["desktop"]>) 
   return mac && windows ? { ...desktop, version: rel.tag_name, mac, windows } : desktop;
 }
 
+async function latestVersion(v: NonNullable<Project["links"]["version"]>) {
+  const rel = await latestRelease(v.repo);
+  if (rel) return { ...v, version: rel.tag_name };
+  try {
+    const res = await fetch(`https://raw.githubusercontent.com/${v.repo}/HEAD/package.json`);
+    const pkg = res.ok ? await res.json() : null;
+    return pkg?.version ? { ...v, version: `v${pkg.version}` } : v;
+  } catch {
+    return v;
+  }
+}
+
 async function refresh(p: Project): Promise<Project> {
-  const { apk, desktop, zip } = p.links;
+  const { apk, desktop, zip, version } = p.links;
   if (apk) return { ...p, links: { ...p.links, apk: await latestFile(apk, ".apk") } };
   if (zip) return { ...p, links: { ...p.links, zip: await latestFile(zip, ".zip") } };
   if (desktop) return { ...p, links: { ...p.links, desktop: await latestDesktop(desktop) } };
+  if (version) return { ...p, links: { ...p.links, version: await latestVersion(version) } };
   return p;
 }
 

@@ -38,7 +38,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   if (!found) notFound();
   const { project: p, next } = found;
   const t = TYPES[p.type];
-  const { apk, desktop, zip, install, site, github, npm, pypi } = p.links;
+  const { apk, desktop, zip, install, site, github, npm, pypi, version } = p.links;
   const extra = [
     site && (apk || desktop) ? ["Website", site] : null,
     github ? ["GitHub", github] : null,
@@ -106,6 +106,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           <div className="rounded-2xl border border-line bg-panel p-6">
             <p className="mb-5 text-xs tracking-[0.2em] text-muted uppercase">
               {apk || desktop || zip ? "Install" : install ? "Run it" : "Open"}
+              {version && !(apk || desktop || zip) && ` · ${version.version}`}
             </p>
             {apk && (
               <>

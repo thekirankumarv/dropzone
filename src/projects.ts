@@ -28,6 +28,8 @@ export type Project = {
     desktop?: { repo: string; version: string; mac: string; windows: string };
     // GitHub repo whose latest release holds the extension .zip; the rest is the fallback.
     zip?: { repo: string; version: string; url: string };
+    // GitHub repo whose latest release tag, or package.json version, is shown; version is the fallback.
+    version?: { repo: string; version: string };
     site?: string;
     github?: string;
     npm?: string;
@@ -52,6 +54,7 @@ export const PROJECTS: Project[] = [
       npm: "https://www.npmjs.com/package/blurlock",
       pypi: "https://pypi.org/project/blurlock/",
       github: "https://github.com/thekirankumarv/blurlock",
+      version: { repo: "thekirankumarv/blurlock", version: "v0.1.3" },
     },
   },
   {
@@ -189,7 +192,11 @@ export const PROJECTS: Project[] = [
       (s) => `/p/kutumb/${s}`,
     ),
     shotKind: "wide",
-    links: { site: "https://kutumb-family.vercel.app", github: "https://github.com/thekirankumarv/kutumb" },
+    links: {
+      site: "https://kutumb-family.vercel.app",
+      github: "https://github.com/thekirankumarv/kutumb",
+      version: { repo: "thekirankumarv/kutumb", version: "v0.1.0" },
+    },
   },
   {
     slug: "lifeshelf",
@@ -201,7 +208,10 @@ export const PROJECTS: Project[] = [
     icon: "/p/lifeshelf/icon.png",
     shots: ["03-medicines.png", "06-medicine-detail.png"].map((s) => `/p/lifeshelf/${s}`),
     shotKind: "wide",
-    links: { site: "https://lifeshelf-app.vercel.app" },
+    links: {
+      site: "https://lifeshelf-app.vercel.app",
+      version: { repo: "thekirankumarv/LifeShelf", version: "v0.1.0" },
+    },
   },
   {
     slug: "quotely",
@@ -213,7 +223,11 @@ export const PROJECTS: Project[] = [
     icon: "/p/quotely/icon.svg",
     shots: ["hero.png", "editor.png", "documents.png"].map((s) => `/p/quotely/${s}`),
     shotKind: "wide",
-    links: { site: "https://getquotely.vercel.app", github: "https://github.com/thekirankumarv/quotely" },
+    links: {
+      site: "https://getquotely.vercel.app",
+      github: "https://github.com/thekirankumarv/quotely",
+      version: { repo: "thekirankumarv/quotely", version: "v0.1.0" },
+    },
   },
   {
     slug: "runcraft",
@@ -228,6 +242,7 @@ export const PROJECTS: Project[] = [
       install: ["npx runcraft"],
       npm: "https://www.npmjs.com/package/runcraft",
       github: "https://github.com/thekirankumarv/runcraft",
+      version: { repo: "thekirankumarv/runcraft", version: "v0.2.0" },
     },
   },
 ];
