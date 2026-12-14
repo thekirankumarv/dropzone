@@ -1,8 +1,9 @@
-export type TypeId = "android" | "desktop" | "web" | "site" | "devtool" | "widget" | "vscode" | "chrome";
+export type TypeId = "android" | "desktop" | "local" | "web" | "site" | "devtool" | "widget" | "vscode" | "chrome";
 
 export const TYPES: Record<TypeId, { label: string; plural: string; code: string; color: string }> = {
   android: { label: "Android app", plural: "Android apps", code: "APK", color: "#3DDC84" },
   desktop: { label: "Desktop app", plural: "Desktop apps", code: "APP", color: "#4CD6FF" },
+  local: { label: "Local app", plural: "Local apps", code: "LOC", color: "#FF5C5C" },
   web: { label: "Web app", plural: "Web apps", code: "WEB", color: "#7B9BFF" },
   site: { label: "Website", plural: "Websites", code: "WWW", color: "#FF8A4C" },
   devtool: { label: "Dev tool", plural: "Dev tools", code: "CLI", color: "#FFD23F" },
@@ -39,7 +40,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "blurlock",
     name: "BlurLock",
-    type: "desktop",
+    type: "local",
     tagline: "Hide anything in a photo or video, for good. Click it, and AI blurs it in every frame.",
     description:
       "Click a face, a number plate or a document and BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone. Blur, pixelate or solid, with metadata stripped on export. Runs fully on your computer: no account, no API key, nothing uploaded.",
