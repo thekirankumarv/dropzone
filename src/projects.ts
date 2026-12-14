@@ -40,6 +40,22 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "keyfall",
+    name: "Keyfall",
+    type: "web",
+    tagline: "A 3D action typing game. Type the word above each soldier to shoot before they reach you.",
+    description:
+      "Soldiers advance through a neon city at night: knife runners, gunners that stop and shoot, and rocket heavies. Type to lock on and fire, unlock new weapons by playing well, and watch your WPM and accuracy climb across three tiers. On-screen keyboard with next-key hints, no account, plays free in the browser.",
+    icon: "/p/keyfall/icon.svg",
+    shots: ["combat.webp", "menu.webp", "lock-on.webp", "results.webp", "pause.webp"].map((s) => `/p/keyfall/${s}`),
+    shotKind: "wide",
+    links: {
+      site: "https://keyfall-game.vercel.app",
+      github: "https://github.com/thekirankumarv/keyfall",
+      version: { repo: "thekirankumarv/keyfall", version: "v0.1.0" },
+    },
+  },
+  {
     slug: "blurlock",
     name: "BlurLock",
     type: "local",
