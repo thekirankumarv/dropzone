@@ -84,7 +84,7 @@ export default async function Home() {
             </dl>
           </div>
           <div className="hidden justify-self-center lg:block">
-            <IconStack projects={projects.filter((p) => p.icon)} />
+            <IconStack projects={projects.filter((p) => p.icon && p.floating !== false)} />
           </div>
         </div>
       </section>

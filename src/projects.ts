@@ -19,6 +19,8 @@ export type Project = {
   tagline: string;
   description: string;
   icon?: string;
+  // Set to false to keep the icon out of the floating stack on the home page.
+  floating?: false;
   shots: string[];
   shotKind: "phone" | "wide";
   links: {
@@ -39,6 +41,25 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "pikaone",
+    name: "PikaOne",
+    type: "web",
+    tagline: "Can't decide who goes first? Spin a bottle, flip a coin, or let your fingers choose.",
+    description:
+      "Seven realistic 3D pickers for game nights: a bottle for truth or dare, a gold coin, dice, a prize wheel, a team splitter, straws, and a finger chooser where everyone touches the screen and one gets picked. Installs on your phone and works offline. No account, no ads.",
+    icon: "/p/pikaone/icon.png",
+    floating: false,
+    shots: ["home.webp", "bottle.webp", "coin.webp", "wheel.webp", "dice.webp", "teams.webp"].map(
+      (s) => `/p/pikaone/${s}`,
+    ),
+    shotKind: "wide",
+    links: {
+      site: "https://pikaone.vercel.app",
+      github: "https://github.com/thekirankumarv/pikaone",
+      version: { repo: "thekirankumarv/pikaone", version: "v0.1.0" },
+    },
+  },
   {
     slug: "keyfall",
     name: "Keyfall",
