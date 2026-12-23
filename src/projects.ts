@@ -42,6 +42,24 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "jataka",
+    name: "Jataka",
+    type: "web",
+    tagline: "A free kundli on a 3D brass instrument, with every reading quoted from a named book.",
+    description:
+      "Enter your birth details and see your Vedic chart, daily panchang, good and bad times, and Sade Sati dates, calculated from real planetary positions. Every reading names its chapter and stanza in the Brihat Jataka or Brihat Samhita. In English, Hindi and Kannada, with a PDF to save. Installs on your phone, works offline, and your details never leave your device.",
+    icon: "/p/jataka/icon.svg",
+    floating: false,
+    shots: ["walkthrough.mp4", "fold.webp", "today.webp", "life.webp", "timing.webp", "form.webp"].map(
+      (s) => `/p/jataka/${s}`,
+    ),
+    shotKind: "wide",
+    links: {
+      site: "https://jataka-kundli.vercel.app",
+      version: { repo: "thekirankumarv/jataka", version: "v0.1.0" },
+    },
+  },
+  {
     slug: "pikaone",
     name: "PikaOne",
     type: "web",
