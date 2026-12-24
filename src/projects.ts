@@ -16,6 +16,8 @@ export type Project = {
   slug: string;
   name: string;
   type: TypeId;
+  // Second type for a project that ships on two platforms; it shows under both filters.
+  alsoType?: TypeId;
   tagline: string;
   description: string;
   icon?: string;
@@ -23,11 +25,14 @@ export type Project = {
   floating?: false;
   shots: string[];
   shotKind: "phone" | "wide";
+  // Phone screenshots for a project whose main shots are wide.
+  phoneShots?: string[];
   links: {
     // GitHub repo whose latest release holds the .apk; version + url are the fallback if the API is unreachable.
     apk?: { repo: string; version: string; url: string };
-    // GitHub repo whose latest release holds the .dmg and -setup.exe; the rest is the fallback.
-    desktop?: { repo: string; version: string; mac: string; windows: string };
+    // GitHub repo whose latest release holds the .dmg (or .zip) and -setup.exe; the rest is the fallback.
+    // Leave windows out for a Mac-only app. unlock is the Terminal command an unnotarized zip needs.
+    desktop?: { repo: string; version: string; mac: string; windows?: string; unlock?: string };
     // GitHub repo whose latest release holds the extension .zip; the rest is the fallback.
     zip?: { repo: string; version: string; url: string };
     // GitHub repo whose latest release tag, or package.json version, is shown; version is the fallback.
@@ -40,7 +45,45 @@ export type Project = {
   };
 };
 
+export const typesOf = (project: Project): TypeId[] =>
+  project.alsoType ? [project.type, project.alsoType] : [project.type];
+
 export const PROJECTS: Project[] = [
+  {
+    slug: "inkling",
+    name: "Inkling",
+    type: "desktop",
+    alsoType: "android",
+    tagline: "Private dictation for Mac and Android. Hold, talk, let go, and it's typed at your cursor.",
+    description:
+      'Hold a key on your Mac or a floating button on your phone, say it, and let go. Inkling types it into whatever app you\'re using, drops the ums and follows your corrections, so "Tuesday, no wait, Wednesday" becomes "Wednesday". The models run on your own device. No account, no tracking.',
+    icon: "/p/inkling/icon.png",
+    shots: ["demo.mp4", "settings-dark.webp", "settings-light.webp"].map((s) => `/p/inkling/${s}`),
+    shotKind: "wide",
+    phoneShots: [
+      "phone-demo.mp4",
+      "phone-home.webp",
+      "phone-talking.webp",
+      "phone-typed.webp",
+      "phone-history.webp",
+      "phone-settings.webp",
+      "phone-models.webp",
+    ].map((s) => `/p/inkling/${s}`),
+    links: {
+      desktop: {
+        repo: "thekirankumarv/inkling-releases",
+        version: "v1.1",
+        mac: "https://github.com/thekirankumarv/inkling-releases/releases/download/v1.1/Inkling-1.1.zip",
+        unlock: "xattr -dr com.apple.quarantine /Applications/Inkling.app",
+      },
+      apk: {
+        repo: "thekirankumarv/inkling-android-releases",
+        version: "v1.0.0",
+        url: "https://github.com/thekirankumarv/inkling-android-releases/releases/download/v1.0.0/Inkling-v1.0.0.apk",
+      },
+      site: "https://heyinkling.vercel.app",
+    },
+  },
   {
     slug: "jataka",
     name: "Jataka",

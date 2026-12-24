@@ -12,7 +12,9 @@ import { ShotStrip } from "@/components/store/shot-strip";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SITE } from "@/config";
 import { getProject } from "@/lib/projects";
-import { PROJECTS, TYPES } from "@/projects";
+import { PROJECTS, TYPES, typesOf, type TypeId } from "@/projects";
+
+const releasesUrl = (repo: string) => `https://github.com/${repo}/releases`;
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -32,6 +34,16 @@ export default function ProjectPage({ params }: PageProps<"/p/[slug]">) {
   );
 }
 
+function TypeLabel({ id }: { id: TypeId }) {
+  const { color, label } = TYPES[id];
+  return (
+    <span className="flex items-center gap-2" style={{ color }}>
+      <span className="size-2 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
+      {label}
+    </span>
+  );
+}
+
 async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const found = await getProject(slug);
@@ -44,7 +56,14 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
     github ? ["GitHub", github] : null,
     npm ? ["npm", npm] : null,
     pypi ? ["PyPI", pypi] : null,
-    apk || desktop || zip ? ["All releases", `https://github.com/${(apk ?? desktop ?? zip)!.repo}/releases`] : null,
+    ...(apk && desktop
+      ? [
+          ["Mac releases", releasesUrl(desktop.repo)],
+          ["Android releases", releasesUrl(apk.repo)],
+        ]
+      : apk || desktop || zip
+        ? [["All releases", releasesUrl((apk ?? desktop ?? zip)!.repo)]]
+        : []),
   ].filter(Boolean) as [string, string][];
 
   return (
@@ -58,9 +77,10 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
             ← {SITE.name.toLowerCase()}
           </Link>
         </Magnetic>
-        <span className="flex items-center gap-2 text-sm" style={{ color: t.color }}>
-          <span className="size-2 rounded-full" style={{ background: t.color, boxShadow: `0 0 12px ${t.color}` }} />
-          {t.label}
+        <span className="flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm">
+          {typesOf(p).map((id) => (
+            <TypeLabel key={id} id={id} />
+          ))}
         </span>
       </header>
 
@@ -108,9 +128,60 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               {apk || desktop || zip ? "Install" : install ? "Run it" : "Open"}
               {version && !(apk || desktop || zip) && ` · ${version.version}`}
             </p>
+            {desktop && (
+              <>
+                <div className="space-y-3">
+                  {(
+                    [
+                      ["Download for Mac", desktop.mac],
+                      ["Download for Windows", desktop.windows],
+                    ] as const
+                  ).map(
+                    ([label, href]) =>
+                      href && (
+                        <Magnetic key={label} className="block" strength={0.15}>
+                          <a
+                            href={href}
+                            data-cursor="Get"
+                            className="flex min-h-14 items-center justify-between rounded-xl bg-lime px-5 font-bold text-ink"
+                          >
+                            {label} <span className="font-normal">{desktop.version} ↓</span>
+                          </a>
+                        </Magnetic>
+                      ),
+                  )}
+                </div>
+                {desktop.unlock ? (
+                  <ol className="mt-5 space-y-2 text-sm text-muted">
+                    <li>
+                      <span className="text-lime">01</span> Open the zip and drag {p.name} to Applications.
+                    </li>
+                    <li>
+                      <span className="text-lime">02</span> Not notarized yet, so run this once in Terminal, then open
+                      it.
+                      <CopyButton text={desktop.unlock} className="mt-2 w-full py-2 text-left text-paper" />
+                    </li>
+                  </ol>
+                ) : (
+                  <ol className="mt-5 space-y-2 text-sm text-muted">
+                    <li>
+                      <span className="text-lime">01</span> Mac: open the .dmg and drag the app to Applications.
+                    </li>
+                    <li>
+                      <span className="text-lime">02</span> Not notarized yet, so open it once, then System Settings,
+                      Privacy &amp; Security, Open Anyway.
+                    </li>
+                    <li>
+                      <span className="text-lime">03</span> Windows: run the setup .exe. If SmartScreen shows, click
+                      More info, Run anyway.
+                    </li>
+                  </ol>
+                )}
+              </>
+            )}
             {apk && (
               <>
-                <Magnetic className="block" strength={0.15}>
+                <Magnetic className={desktop ? "mt-6 block" : "block"} strength={0.15}>
                   <a
                     href={apk.url}
                     data-cursor="Get"
@@ -152,41 +223,6 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                   </li>
                   <li>
                     <span className="text-lime">03</span> Click Load unpacked, pick the folder, then open a new tab.
-                  </li>
-                </ol>
-              </>
-            )}
-            {desktop && (
-              <>
-                <div className="space-y-3">
-                  {(
-                    [
-                      ["Download for Mac", desktop.mac],
-                      ["Download for Windows", desktop.windows],
-                    ] as const
-                  ).map(([label, href]) => (
-                    <Magnetic key={label} className="block" strength={0.15}>
-                      <a
-                        href={href}
-                        data-cursor="Get"
-                        className="flex min-h-14 items-center justify-between rounded-xl bg-lime px-5 font-bold text-ink"
-                      >
-                        {label} <span className="font-normal">{desktop.version} ↓</span>
-                      </a>
-                    </Magnetic>
-                  ))}
-                </div>
-                <ol className="mt-5 space-y-2 text-sm text-muted">
-                  <li>
-                    <span className="text-lime">01</span> Mac: open the .dmg and drag the app to Applications.
-                  </li>
-                  <li>
-                    <span className="text-lime">02</span> Not notarized yet, so open it once, then System Settings,
-                    Privacy &amp; Security, Open Anyway.
-                  </li>
-                  <li>
-                    <span className="text-lime">03</span> Windows: run the setup .exe. If SmartScreen shows, click More
-                    info, Run anyway.
                   </li>
                 </ol>
               </>
@@ -233,6 +269,11 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
       {p.shots.length > 0 && (
         <section className="pb-24">
           <ShotStrip shots={p.shots} kind={p.shotKind} name={p.name} />
+          {p.phoneShots && (
+            <div className="mt-10">
+              <ShotStrip shots={p.phoneShots} kind="phone" name={`${p.name} on Android`} />
+            </div>
+          )}
         </section>
       )}
 

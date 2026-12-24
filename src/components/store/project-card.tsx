@@ -6,13 +6,15 @@ import Link from "next/link";
 import { forwardRef, useState } from "react";
 import { Scramble } from "@/components/motion/scramble";
 import { CopyButton } from "@/components/store/copy-button";
-import { TYPES, type Project } from "@/projects";
+import { TYPES, typesOf, type Project } from "@/projects";
 
 export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: number }>(function ProjectCard(
   { project, index },
   ref,
 ) {
   const t = TYPES[project.type];
+  const { apk, desktop } = project.links;
+  const both = apk && desktop;
   const reduce = useReducedMotion();
   const [hover, setHover] = useState(false);
   const mx = useMotionValue(0.5);
@@ -101,16 +103,20 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
 
           <div className="relative z-10 flex flex-1 flex-col gap-4 p-5">
             <div className="flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2" style={{ color: t.color }}>
-                <span
-                  className="size-2 rounded-full"
-                  style={{ background: t.color, boxShadow: `0 0 12px ${t.color}` }}
-                />
-                {t.label}
+              <span className="flex flex-wrap gap-x-4 gap-y-1">
+                {typesOf(project).map((id) => (
+                  <span key={id} className="flex items-center gap-2" style={{ color: TYPES[id].color }}>
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ background: TYPES[id].color, boxShadow: `0 0 12px ${TYPES[id].color}` }}
+                    />
+                    {TYPES[id].label}
+                  </span>
+                ))}
               </span>
-              {(project.links.apk ?? project.links.desktop ?? project.links.zip ?? project.links.version) && (
+              {!both && (apk ?? desktop ?? project.links.zip ?? project.links.version) && (
                 <span className="text-muted">
-                  {(project.links.apk ?? project.links.desktop ?? project.links.zip ?? project.links.version)!.version}
+                  {(apk ?? desktop ?? project.links.zip ?? project.links.version)!.version}
                 </span>
               )}
             </div>
@@ -127,9 +133,31 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
               <p className="mt-2 text-[13px] leading-relaxed text-muted">{project.tagline}</p>
             </div>
             <div className="relative z-20 mt-auto">
-              {project.links.apk ? (
+              {desktop ? (
+                <div className="grid auto-cols-fr grid-flow-col gap-2">
+                  {(
+                    [
+                      ["Mac", desktop.mac],
+                      ["Windows", desktop.windows],
+                      ["Android", apk?.url],
+                    ] as const
+                  ).map(
+                    ([os, href]) =>
+                      href && (
+                        <a
+                          key={os}
+                          href={href}
+                          data-cursor="Get"
+                          className="flex min-h-11 items-center justify-between rounded-lg bg-paper px-4 text-sm font-bold text-ink transition-colors hover:bg-lime"
+                        >
+                          {os} <span aria-hidden>↓</span>
+                        </a>
+                      ),
+                  )}
+                </div>
+              ) : apk ? (
                 <a
-                  href={project.links.apk.url}
+                  href={apk.url}
                   data-cursor="Get"
                   className="flex min-h-11 items-center justify-between rounded-lg bg-paper px-4 text-sm font-bold text-ink transition-colors hover:bg-lime"
                 >
@@ -143,24 +171,6 @@ export const ProjectCard = forwardRef<HTMLElement, { project: Project; index: nu
                 >
                   Download zip <span aria-hidden>↓</span>
                 </a>
-              ) : project.links.desktop ? (
-                <div className="grid grid-cols-2 gap-2">
-                  {(
-                    [
-                      ["Mac", project.links.desktop.mac],
-                      ["Windows", project.links.desktop.windows],
-                    ] as const
-                  ).map(([os, href]) => (
-                    <a
-                      key={os}
-                      href={href}
-                      data-cursor="Get"
-                      className="flex min-h-11 items-center justify-between rounded-lg bg-paper px-4 text-sm font-bold text-ink transition-colors hover:bg-lime"
-                    >
-                      {os} <span aria-hidden>↓</span>
-                    </a>
-                  ))}
-                </div>
               ) : project.links.install ? (
                 <CopyButton text={project.links.install[0]} className="w-full" />
               ) : project.links.site ? (

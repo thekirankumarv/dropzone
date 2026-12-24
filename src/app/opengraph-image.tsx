@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { SITE } from "@/config";
-import { PROJECTS, TYPES } from "@/projects";
+import { PROJECTS, TYPES, typesOf } from "@/projects";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -58,7 +58,7 @@ export default async function OpengraphImage() {
         {SITE.tagline}
       </div>
       <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#9a9a93" }}>
-        {[...new Set(PROJECTS.map((p) => p.type))].map((t) => (
+        {[...new Set(PROJECTS.flatMap(typesOf))].map((t) => (
           <div key={t} style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, background: TYPES[t].color }} />
             {TYPES[t].plural}

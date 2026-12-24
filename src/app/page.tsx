@@ -10,11 +10,11 @@ import { Catalog } from "@/components/store/catalog";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SITE } from "@/config";
 import { getProjects } from "@/lib/projects";
-import { TYPES, type TypeId } from "@/projects";
+import { TYPES, typesOf, type TypeId } from "@/projects";
 
 export default async function Home() {
   const projects = await getProjects();
-  const types = (Object.keys(TYPES) as TypeId[]).filter((id) => projects.some((p) => p.type === id));
+  const types = (Object.keys(TYPES) as TypeId[]).filter((id) => projects.some((p) => typesOf(p).includes(id)));
 
   return (
     <main>
@@ -77,7 +77,7 @@ export default async function Home() {
                     {TYPES[id].plural}
                   </dt>
                   <dd className="font-display text-4xl font-extrabold">
-                    <CountUp to={projects.filter((p) => p.type === id).length} />
+                    <CountUp to={projects.filter((p) => typesOf(p).includes(id)).length} />
                   </dd>
                 </div>
               ))}

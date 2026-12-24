@@ -25,9 +25,10 @@ async function latestFile(file: NonNullable<Project["links"]["apk"]>, suffix: st
 async function latestDesktop(desktop: NonNullable<Project["links"]["desktop"]>) {
   const rel = await latestRelease(desktop.repo);
   if (!rel) return desktop;
-  const mac = asset(rel, ".dmg");
+  const mac = asset(rel, ".dmg") ?? asset(rel, ".zip");
   const windows = asset(rel, "-setup.exe");
-  return mac && windows ? { ...desktop, version: rel.tag_name, mac, windows } : desktop;
+  const complete = mac && (windows || !desktop.windows);
+  return complete ? { ...desktop, version: rel.tag_name, mac, windows } : desktop;
 }
 
 async function latestVersion(v: NonNullable<Project["links"]["version"]>) {
@@ -44,6 +45,10 @@ async function latestVersion(v: NonNullable<Project["links"]["version"]>) {
 
 async function refresh(p: Project): Promise<Project> {
   const { apk, desktop, zip, version } = p.links;
+  if (apk && desktop) {
+    const [latestApk, latestApp] = await Promise.all([latestFile(apk, ".apk"), latestDesktop(desktop)]);
+    return { ...p, links: { ...p.links, apk: latestApk, desktop: latestApp } };
+  }
   if (apk) return { ...p, links: { ...p.links, apk: await latestFile(apk, ".apk") } };
   if (zip) return { ...p, links: { ...p.links, zip: await latestFile(zip, ".zip") } };
   if (desktop) return { ...p, links: { ...p.links, desktop: await latestDesktop(desktop) } };

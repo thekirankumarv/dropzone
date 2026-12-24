@@ -4,12 +4,12 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ProjectCard } from "@/components/store/project-card";
 import { RollNumber } from "@/components/store/roll-number";
-import { TYPES, type Project, type TypeId } from "@/projects";
+import { TYPES, typesOf, type Project, type TypeId } from "@/projects";
 
 type Filter = "all" | TypeId;
 
 export function Catalog({ projects }: { projects: Project[] }) {
-  const types = (Object.keys(TYPES) as TypeId[]).filter((id) => projects.some((p) => p.type === id));
+  const types = (Object.keys(TYPES) as TypeId[]).filter((id) => projects.some((p) => typesOf(p).includes(id)));
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
@@ -41,8 +41,8 @@ export function Catalog({ projects }: { projects: Project[] }) {
   const q = query.trim().toLowerCase();
   const shown = projects.filter(
     (p) =>
-      (filter === "all" || p.type === filter) &&
-      (!q || `${p.name} ${p.tagline} ${TYPES[p.type].label}`.toLowerCase().includes(q)),
+      (filter === "all" || typesOf(p).includes(filter)) &&
+      (!q || [p.name, p.tagline, ...typesOf(p).map((id) => TYPES[id].label)].join(" ").toLowerCase().includes(q)),
   );
   const chips: { id: Filter; label: string; color?: string; count: number }[] = [
     { id: "all", label: "All", count: projects.length },
@@ -50,7 +50,7 @@ export function Catalog({ projects }: { projects: Project[] }) {
       id,
       label: TYPES[id].plural,
       color: TYPES[id].color,
-      count: projects.filter((p) => p.type === id).length,
+      count: projects.filter((p) => typesOf(p).includes(id)).length,
     })),
   ];
 

@@ -17,7 +17,7 @@ pnpm dev
 
 ## Add a project
 
-Add an entry to `src/projects.ts` and drop its icon and screenshots in `public/p/<slug>/`. A filter chip appears automatically for any new type. Android APK links are refreshed from each repo's latest GitHub release every hour.
+Add an entry to `src/projects.ts` and drop its icon and screenshots in `public/p/<slug>/`. A filter chip appears automatically for any new type. For an app on two platforms, set `alsoType` and `phoneShots` so it shows under both filters with both sets of screenshots. Android APK links are refreshed from each repo's latest GitHub release every hour.
 
 ## Scripts
 
