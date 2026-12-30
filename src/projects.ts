@@ -53,18 +53,30 @@ export const PROJECTS: Project[] = [
     slug: "everworn",
     name: "Everworn",
     type: "web",
-    tagline: "Your real clothes on a 3D rail. Plan outfits and pack for trips from what you already own.",
+    tagline: "A digital wardrobe for styling yourself from the clothes you already own.",
     description:
-      "Photograph what you own and Everworn cuts out the background on your device. Say where you're going and it builds looks from your clean clothes, puts them on a calendar, and packs a trip into one short list. It also shows what each wear costs, and whether you already own something like the thing you're about to buy. Installs on your phone, works offline, and needs no account.",
+      "Photograph your clothes once and Everworn helps you decide what to wear. Mix and match pieces in a fitting room, get looks that suit the occasion and the weather, and plan your week on a calendar. It also packs for trips, tracks how often you wear each piece, and checks whether you already own something like what you're about to buy. Free, works offline, and your wardrobe stays in your browser and your own Google Drive.",
     icon: "/p/everworn/icon.png",
     floating: false,
-    shots: ["walkthrough.mp4", "wardrobe.webp", "piece.webp", "style.webp", "trip-days.webp", "insights.webp"].map(
-      (s) => `/p/everworn/${s}`,
-    ),
+    shots: [
+      "walkthrough.mp4",
+      "wardrobe.webp",
+      "mix.webp",
+      "piece.webp",
+      "style.webp",
+      "trip-days.webp",
+      "insights.webp",
+      "year.webp",
+    ].map((s) => `/p/everworn/${s}`),
     shotKind: "wide",
-    phoneShots: ["phone-wardrobe.webp", "phone-piece.webp", "phone-style.webp", "phone-trip.webp"].map(
-      (s) => `/p/everworn/${s}`,
-    ),
+    phoneShots: [
+      "phone-wardrobe.webp",
+      "phone-mix.webp",
+      "phone-piece.webp",
+      "phone-style.webp",
+      "phone-trip.webp",
+      "phone-year.webp",
+    ].map((s) => `/p/everworn/${s}`),
     links: {
       site: "https://everworn.vercel.app",
       github: "https://github.com/thekirankumarv/everworn",
@@ -76,9 +88,9 @@ export const PROJECTS: Project[] = [
     name: "Inkling",
     type: "desktop",
     alsoType: "android",
-    tagline: "Private dictation for Mac and Android. Hold, talk, let go, and it's typed at your cursor.",
+    tagline: "A voice typing app for Mac and Android that turns speech into text in any app.",
     description:
-      'Hold a key on your Mac or a floating button on your phone, say it, and let go. Inkling types it into whatever app you\'re using, drops the ums and follows your corrections, so "Tuesday, no wait, Wednesday" becomes "Wednesday". The models run on your own device. No account, no tracking.',
+      'Hold a key on your Mac or a floating button on your phone, speak, and let go. The text appears in whatever app you\'re using, without the ums and with your corrections applied, so "Tuesday, no wait, Wednesday" becomes "Wednesday". The speech models run on your own device, so nothing you say is uploaded.',
     icon: "/p/inkling/icon.png",
     shots: ["demo.mp4", "settings-dark.webp", "settings-light.webp"].map((s) => `/p/inkling/${s}`),
     shotKind: "wide",
@@ -110,9 +122,9 @@ export const PROJECTS: Project[] = [
     slug: "jataka",
     name: "Jataka",
     type: "web",
-    tagline: "A free kundli on a 3D brass instrument, with every reading quoted from a named book.",
+    tagline: "A free Vedic astrology site that makes your kundli from your birth details.",
     description:
-      "Enter your birth details and see your Vedic chart, daily panchang, good and bad times, and Sade Sati dates, calculated from real planetary positions. Every reading names its chapter and stanza in the Brihat Jataka or Brihat Samhita. In English, Hindi and Kannada, with a PDF to save. Installs on your phone, works offline, and your details never leave your device.",
+      "Enter your birth details to see your Vedic birth chart, daily panchang, good and bad times, and Sade Sati dates, calculated from real planetary positions. Every reading names its chapter and stanza in the Brihat Jataka or Brihat Samhita. In English, Hindi and Kannada, with a PDF to save. Installs on your phone, works offline, and your details never leave your device.",
     icon: "/p/jataka/icon.svg",
     floating: false,
     shots: ["walkthrough.mp4", "fold.webp", "today.webp", "life.webp", "timing.webp", "form.webp"].map(
@@ -128,9 +140,9 @@ export const PROJECTS: Project[] = [
     slug: "pikaone",
     name: "PikaOne",
     type: "web",
-    tagline: "Can't decide who goes first? Spin a bottle, flip a coin, or let your fingers choose.",
+    tagline: "A random picker for game nights: spin a bottle, flip a coin, roll dice or pick a person.",
     description:
-      "Seven realistic 3D pickers for game nights: a bottle for truth or dare, a gold coin, dice, a prize wheel, a team splitter, straws, and a finger chooser where everyone touches the screen and one gets picked. Installs on your phone and works offline. No account, no ads.",
+      "For when nobody can decide who goes first. PikaOne has seven realistic 3D pickers: a bottle for truth or dare, a gold coin, dice, a prize wheel, a team splitter, straws, and a finger chooser where everyone touches the screen and one gets picked. Installs on your phone and works offline. No account, no ads.",
     icon: "/p/pikaone/icon.png",
     floating: false,
     shots: ["home.webp", "bottle.webp", "coin.webp", "wheel.webp", "dice.webp", "teams.webp"].map(
@@ -147,9 +159,9 @@ export const PROJECTS: Project[] = [
     slug: "keyfall",
     name: "Keyfall",
     type: "web",
-    tagline: "A 3D action typing game. Type the word above each soldier to shoot before they reach you.",
+    tagline: "A 3D typing game that builds your speed and accuracy by making you type to shoot.",
     description:
-      "Soldiers advance through a neon city at night: knife runners, gunners that stop and shoot, and rocket heavies. Type to lock on and fire, unlock new weapons by playing well, and watch your WPM and accuracy climb across three tiers. On-screen keyboard with next-key hints, no account, plays free in the browser.",
+      "Soldiers advance through a neon city, each with a word above them, and typing the word fires at them before they reach you. Unlock new weapons by playing well, and watch your WPM and accuracy climb across three tiers. It has an on-screen keyboard with next-key hints. Free, with no account.",
     icon: "/p/keyfall/icon.svg",
     shots: ["combat.webp", "menu.webp", "lock-on.webp", "results.webp", "pause.webp"].map((s) => `/p/keyfall/${s}`),
     shotKind: "wide",
@@ -163,9 +175,9 @@ export const PROJECTS: Project[] = [
     slug: "blurlock",
     name: "BlurLock",
     type: "local",
-    tagline: "Hide anything in a photo or video, for good. Click it, and AI blurs it in every frame.",
+    tagline: "A local AI tool that permanently blurs faces, number plates and private details in photos and videos.",
     description:
-      "Click a face, a number plate or a document and BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone. Blur, pixelate or solid, with metadata stripped on export. Runs fully on your computer: no account, no API key, nothing uploaded.",
+      "Use BlurLock before you share a photo or video. Click a face, a number plate or a document, and AI selects it, follows it through every frame, and burns the blur into the pixels so it can't be undone. Blur, pixelate or cover it with a solid colour, with metadata stripped on export. It all runs on your computer, and nothing is uploaded.",
     icon: "/p/blurlock/icon.svg",
     shots: ["walkthrough.mp4", "photo.webp", "video.webp", "effects.webp", "home.webp"].map((s) => `/p/blurlock/${s}`),
     shotKind: "wide",
@@ -181,9 +193,9 @@ export const PROJECTS: Project[] = [
     slug: "sippy",
     name: "Sippy",
     type: "desktop",
-    tagline: "A water reminder for Mac and Windows, with a 3D character who pops up to make you drink.",
+    tagline: "A water reminder app for Mac and Windows that helps you drink enough through the day.",
     description:
-      "Set a daily goal and Sippy nudges you through the day. A small 3D character appears on your screen when it's time to sip, and a glassy dashboard tracks every glass. Runs quietly in the background. No account, no server.",
+      "Set a daily goal, and a small 3D character appears on your screen when it's time to drink. A dashboard tracks every glass. It stays out of the way in the background and doesn't need an account.",
     icon: "/p/sippy/icon.png",
     shots: ["today.webp", "reminder.webp", "characters.webp", "insights.webp", "settings.webp", "light.webp"].map(
       (s) => `/p/sippy/${s}`,
@@ -204,9 +216,9 @@ export const PROJECTS: Project[] = [
     slug: "aurum",
     name: "Aurum",
     type: "android",
-    tagline: "Live gold, silver and platinum rates in India, with alerts and a home-screen widget.",
+    tagline: "A gold, silver and platinum price tracker for India, with alerts and a home-screen widget.",
     description:
-      "Track 24K, 22K and 18K gold, silver and platinum as prices move. Charts for every range, price alerts that fire even when the app is closed, and a widget that keeps today's rate on your home screen.",
+      "See live prices for 24K, 22K and 18K gold, silver and platinum, with charts for every range. Price alerts reach you even when the app is closed, and a widget keeps today's rate on your home screen.",
     icon: "/p/aurum/icon.png",
     shots: ["markets.webp", "detail.webp", "new-alert.webp", "alerts.webp"].map((s) => `/p/aurum/${s}`),
     shotKind: "phone",
@@ -224,9 +236,9 @@ export const PROJECTS: Project[] = [
     slug: "unscroll",
     name: "Unscroll",
     type: "android",
-    tagline: "Count every reel you swipe. Set a daily number. Get your evenings back.",
+    tagline: "A screen-time app that limits how many reels and shorts you watch each day.",
     description:
-      "A quiet Android app that counts real swipes in Reels, Shorts, Spotlight and TikTok, closes the feed when you hit your daily limit, and puts a gentle pause between you and the endless scroll. No account, no ads, no server.",
+      "For Android. Unscroll counts the videos you swipe through in Reels, Shorts, Spotlight and TikTok, pauses you along the way, and closes the feed when you reach the daily limit you set. No account, no ads, no server.",
     icon: "/p/unscroll/icon.png",
     shots: ["01-home.png", "14-live-counter.png", "02-trends.png", "22-widget.png"].map((s) => `/p/unscroll/${s}`),
     shotKind: "phone",
@@ -243,9 +255,9 @@ export const PROJECTS: Project[] = [
     slug: "smartwallet",
     name: "SmartWallet",
     type: "android",
-    tagline: "Track every rupee in seconds. Tap, speak, scan a bill, or let your bank SMS do it.",
+    tagline: "An expense tracker and budget app for Android that works offline.",
     description:
-      "An offline-first money manager for Android. Expenses, budgets, accounts, credit cards and loans, all stored on your phone. No sign-up, no ads, no server.",
+      "Record spending by typing, speaking, scanning a bill or reading your bank SMS, and keep budgets, accounts, credit cards and loans in one place. Everything is stored on your phone, and there is nothing to sign up for.",
     icon: "/p/smartwallet/icon.png",
     shots: ["01-home.webp", "05-ask.webp", "09-scan-bill.webp", "02-transactions.webp"].map(
       (s) => `/p/smartwallet/${s}`,
@@ -264,9 +276,9 @@ export const PROJECTS: Project[] = [
     slug: "vaultly",
     name: "Vaultly",
     type: "android",
-    tagline: "Your cards and documents, for you and your family, on your phone, encrypted.",
+    tagline: "An encrypted wallet app for your family's cards, IDs and documents.",
     description:
-      "A free Android wallet for payment cards, ID cards and documents. Everything is read and encrypted on your phone, and shared with family only when you choose.",
+      "Vaultly is a free Android app for keeping payment cards, ID cards and documents safe and easy to find. Everything is read and encrypted on your phone, and shared with family only when you choose.",
     icon: "/p/vaultly/icon.png",
     shots: ["01-welcome.png", "06-home-empty.png", "07-wallet-empty.png", "09-family-empty.png"].map(
       (s) => `/p/vaultly/${s}`,
@@ -285,9 +297,9 @@ export const PROJECTS: Project[] = [
     slug: "anchortab",
     name: "AnchorTab",
     type: "chrome",
-    tagline: "A calm new tab for Chrome, built around one thing you want to get done today.",
+    tagline: "A Chrome new tab page that keeps you focused on one goal for the day.",
     description:
-      "A big clock inside a landscape that follows the real time of day, from dawn light to stars at night. Work and Chill modes with their own docks, search shortcuts, and liquid glass widgets for to-dos, notes, weather, Linear and a focus timer. No account, no tracking.",
+      "AnchorTab is a Chrome extension that replaces the new tab page with a calm start screen for focused work. It puts your main task and a big clock over a landscape that follows the time of day. Work and Chill modes have their own docks, with search shortcuts and widgets for to-dos, notes, weather, Linear and a focus timer. No account, no tracking.",
     icon: "/p/anchortab/icon.png",
     shots: ["work-mode.webp", "chill-mode.webp", "settings.webp"].map((s) => `/p/anchortab/${s}`),
     shotKind: "wide",
@@ -304,9 +316,9 @@ export const PROJECTS: Project[] = [
     slug: "kutumb",
     name: "Kutumb",
     type: "web",
-    tagline: "A family tree for every generation, built together and stored in your own Google Drive.",
+    tagline: "A family tree maker that relatives build together and store in their own Google Drive.",
     description:
-      "Tap anyone to see who they are to you, in Hindi or English. Each family branch belongs to the relative who keeps it, so nobody can change a branch they don't own. No database, no server: every branch is a file in its owner's Drive.",
+      "Add relatives, then tap anyone to see how they're related to you, in Hindi or English. Each branch belongs to the relative who keeps it, so nobody can change a branch they don't own. No database: every branch is a file in its owner's Drive.",
     icon: "/p/kutumb/icon.svg",
     shots: ["tree.webp", "relation-finder.webp", "branches.webp", "approvals.webp", "memorial.webp"].map(
       (s) => `/p/kutumb/${s}`,
@@ -322,9 +334,9 @@ export const PROJECTS: Project[] = [
     slug: "lifeshelf",
     name: "LifeShelf",
     type: "web",
-    tagline: "Keep track of what you own and when it runs out.",
+    tagline: "An expiry and warranty tracker for the things you own at home.",
     description:
-      "Warranties, medicines, groceries and personal care in one place. LifeShelf tells you before anything expires and keeps your data in your own browser and Google Drive.",
+      "Keep warranties, medicines, groceries and personal care in one place, and LifeShelf reminds you before they run out or expire. Your data stays in your own browser and Google Drive.",
     icon: "/p/lifeshelf/icon.png",
     shots: ["03-medicines.png", "06-medicine-detail.png"].map((s) => `/p/lifeshelf/${s}`),
     shotKind: "wide",
@@ -337,9 +349,9 @@ export const PROJECTS: Project[] = [
     slug: "quotely",
     name: "Quotely",
     type: "web",
-    tagline: "Quotations and GST invoices that look as good as your work.",
+    tagline: "A quotation and GST invoice maker for small businesses in India.",
     description:
-      "Set up your letterhead once, pick items from your own catalogue, and send a print-ready PDF or a link your client can accept from their phone.",
+      "Quotely is a web app for sending professional quotes and invoices. Set up your letterhead once, pick items from your own catalogue, and send a print-ready PDF or a link your client can accept from their phone.",
     icon: "/p/quotely/icon.svg",
     shots: ["hero.png", "editor.png", "documents.png"].map((s) => `/p/quotely/${s}`),
     shotKind: "wide",
@@ -353,9 +365,9 @@ export const PROJECTS: Project[] = [
     slug: "runcraft",
     name: "Runcraft",
     type: "devtool",
-    tagline: "A visual control center for your local dev servers.",
+    tagline: "A visual dashboard for running and watching your local dev servers.",
     description:
-      "Start, stop and watch every service in your project from one canvas in your browser. No more juggling terminal tabs.",
+      "For projects made of several services. Start, stop and watch every dev server from one canvas in your browser instead of juggling terminal tabs.",
     shots: ["canvas.png", "overview.png", "logs.png"].map((s) => `/p/runcraft/${s}`),
     shotKind: "wide",
     links: {
