@@ -271,7 +271,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           <ShotStrip shots={p.shots} kind={p.shotKind} name={p.name} />
           {p.phoneShots && (
             <div className="mt-10">
-              <ShotStrip shots={p.phoneShots} kind="phone" name={`${p.name} on Android`} />
+              <ShotStrip shots={p.phoneShots} kind="phone" name={`${p.name} on a phone`} />
             </div>
           )}
         </section>

@@ -50,6 +50,28 @@ export const typesOf = (project: Project): TypeId[] =>
 
 export const PROJECTS: Project[] = [
   {
+    slug: "everworn",
+    name: "Everworn",
+    type: "web",
+    tagline: "Your real clothes on a 3D rail. Plan outfits and pack for trips from what you already own.",
+    description:
+      "Photograph what you own and Everworn cuts out the background on your device. Say where you're going and it builds looks from your clean clothes, puts them on a calendar, and packs a trip into one short list. It also shows what each wear costs, and whether you already own something like the thing you're about to buy. Installs on your phone, works offline, and needs no account.",
+    icon: "/p/everworn/icon.png",
+    floating: false,
+    shots: ["walkthrough.mp4", "wardrobe.webp", "piece.webp", "style.webp", "trip-days.webp", "insights.webp"].map(
+      (s) => `/p/everworn/${s}`,
+    ),
+    shotKind: "wide",
+    phoneShots: ["phone-wardrobe.webp", "phone-piece.webp", "phone-style.webp", "phone-trip.webp"].map(
+      (s) => `/p/everworn/${s}`,
+    ),
+    links: {
+      site: "https://everworn.vercel.app",
+      github: "https://github.com/thekirankumarv/everworn",
+      version: { repo: "thekirankumarv/everworn", version: "v0.1.0" },
+    },
+  },
+  {
     slug: "inkling",
     name: "Inkling",
     type: "desktop",
